@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>孙宇晴 · Sun Yuqing</title>
+<meta name="description" content="互联网出海运营专家，清华 MBA，八年深耕印尼、欧洲、印度等市场，专注增长、团队搭建与 AI 产品出海。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:   #f0ead9;
+  --cream-d: #e6dfc9;
+  --cream-dd:#dbd3bc;
+  --ink:     #18150f;
+  --ink-mid: #3a3328;
+  --ink-lt:  #7a6f5a;
+  --ink-dim: #a89d88;
+  --rule:    #d5ccb8;
+  --now-bg:  #18150f;
+  --now-text:#f0ead9;
+  --now-dim: #7a6f5a;
+  --accent:  #18150f;
+  --sans: 'Instrument Sans', sans-serif;
+  --serif: 'DM Serif Display', serif;
+  --mono: 'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Noise texture overlay ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+/* ─── Layout container ─── */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative; z-index: 1;
+}
+
+/* ─── Nav ─── */
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  position: sticky; top: 0; z-index: 100;
+  background: var(--cream);
+}
+
+.nav-left { display: flex; align-items: center; gap: 12px; }
+
+.nav-name {
+  font-size: 16px; font-weight: 500;
+  letter-spacing: 0.02em; color: var(--ink);
+}
+
+.nav-links { display: flex; gap: 24px; }
+.nav-links a {
+  font-size: 12px; color: var(--ink-dim);
+  text-decoration: none; letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* ─── Hero ─── */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--rule);
+  min-height: 260px;
+}
+
+.hero-left {
+  padding: 56px 0 48px;
+  border-right: 1px solid var(--rule);
+  padding-right: 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.18em; color: var(--ink-dim);
+  margin-bottom: 28px; display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 24px; height: 1px; background: var(--ink-dim);
+}
+
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: 48px; font-weight: 400; line-height: 1.1;
+  color: var(--ink); margin-bottom: 0;
+}
+.hero-h1 em {
+  font-style: italic; color: var(--ink-lt);
+}
+
+.hero-right {
+  padding: 56px 0 48px;
+  padding-left: 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+.hero-desc {
+  font-size: 14px; color: var(--ink-lt);
+  line-height: 1.85; margin-bottom: 28px;
+}
+
+.hero-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 500;
+  padding: 4px 10px; border-radius: 2px;
+  background: var(--cream-d); color: var(--ink-mid);
+  border: 1px solid var(--rule);
+  letter-spacing: 0.04em; white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tag:hover { background: var(--cream-dd); border-color: var(--ink-dim); }
+.tag-hi {
+  background: var(--ink); color: var(--cream);
+  border-color: var(--ink);
+}
+.tag-hi:hover { background: var(--ink-mid); }
+
+/* ─── Stats ─── */
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stat {
+  padding: 28px 0;
+  border-right: 1px solid var(--rule);
+}
+.stat:last-child { border-right: none; }
+.stat:nth-child(2) { padding-left: 32px; padding-right: 32px; }
+.stat:nth-child(3) { padding-left: 32px; }
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 9px; letter-spacing: 0.16em; color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+.stat-num {
+  font-family: var(--serif);
+  font-size: 52px; line-height: 1; color: var(--ink);
+  margin-bottom: 8px;
+}
+.stat-num sub {
+  font-family: var(--sans);
+  font-size: 20px; font-weight: 400; color: var(--ink-dim);
+  vertical-align: baseline; margin-left: 2px;
+}
+.stat-desc {
+  font-size: 12px; color: var(--ink-lt); line-height: 1.55;
+  max-width: 200px;
+}
+
+/* ─── Timeline duration bar ─── */
+.tl-dur {
+  margin-top: 8px; display: flex; align-items: center; gap: 8px;
+}
+.tl-dur-bar-wrap {
+  flex: 1; height: 2px; background: var(--cream-dd); border-radius: 2px; max-width: 120px;
+}
+.tl-dur-bar { height: 100%; background: var(--ink-dim); border-radius: 2px; }
+.tl-dur-label {
+  font-family: var(--mono); font-size: 10px; color: var(--ink-dim);
+  letter-spacing: 0.04em; white-space: nowrap;
+}
+.tl-edu-tag {
+  display: inline-block; font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.1em; padding: 2px 7px; border-radius: 2px;
+  border: 1px solid var(--rule); color: var(--ink-dim); margin-bottom: 4px;
+}
+
+/* ─── Timeline ─── */
+.section { padding: 40px 0; border-bottom: 1px solid var(--rule); }
+.section:last-of-type { border-bottom: none; }
+
+.section-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 24px;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 9px; letter-spacing: 0.18em; color: var(--ink-dim);
+}
+.section-meta {
+  font-family: var(--mono);
+  font-size: 10px; color: var(--ink-dim);
+}
+
+.tl-items { display: flex; flex-direction: column; }
+
+.tl-row {
+  display: grid; grid-template-columns: 72px 1fr auto;
+  gap: 24px; align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cream-dd);
+  transition: background 0.15s;
+}
+.tl-row:last-child { border-bottom: none; }
+.tl-row:hover { background: rgba(0,0,0,0.015); }
+
+.tl-yr {
+  font-family: var(--mono);
+  font-size: 11px; color: var(--ink-dim);
+  padding-top: 2px; letter-spacing: 0.04em;
+}
+
+.tl-co {
+  font-size: 14px; font-weight: 500; color: var(--ink);
+  margin-bottom: 3px;
+}
+.tl-role { font-size: 12px; color: var(--ink-lt); line-height: 1.5; }
+
+.tl-loc {
+  font-family: var(--mono);
+  font-size: 10px; color: var(--ink-dim);
+  padding-top: 3px; white-space: nowrap; letter-spacing: 0.03em;
+}
+
+/* ─── Timeline hover expand ─── */
+.tl-details {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+  opacity: 0; margin-top: 0;
+}
+.tl-row:hover .tl-details {
+  max-height: 300px; opacity: 1; margin-top: 10px;
+}
+.tl-details-inner {
+  border-top: 1px solid var(--cream-dd);
+  padding-top: 10px;
+}
+.tl-details ul {
+  list-style: none; display: flex; flex-direction: column; gap: 5px;
+}
+.tl-details ul li {
+  font-size: 12px; color: var(--ink-lt); line-height: 1.6;
+  padding-left: 14px; position: relative;
+}
+.tl-details ul li::before {
+  content: '—'; position: absolute; left: 0;
+  color: var(--ink-dim); font-size: 11px;
+}
+.tl-hint {
+  font-family: var(--mono); font-size: 9px; color: var(--ink-dim);
+  letter-spacing: 0.1em; margin-top: 6px; opacity: 0;
+  transition: opacity 0.2s;
+}
+.tl-row:not(:hover) .tl-hint { opacity: 1; }
+.highlights {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hl-item {
+  padding: 28px 0;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.hl-item:nth-child(even) {
+  border-right: none;
+  padding-left: 36px;
+}
+.hl-item:nth-child(odd) {
+  padding-right: 36px;
+}
+.hl-item:nth-last-child(-n+2) { border-bottom: none; }
+
+.hl-num {
+  font-family: var(--mono);
+  font-size: 10px; color: var(--ink-dim); letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+.hl-title {
+  font-size: 14px; font-weight: 500; color: var(--ink);
+  margin-bottom: 6px; line-height: 1.4;
+}
+.hl-body { font-size: 12px; color: var(--ink-lt); line-height: 1.7; }
+
+/* lang info inline in edu */
+.edu-lang {
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule);
+}
+.edu-lang-title {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+  color: var(--ink-dim); margin-bottom: 6px;
+}
+.edu-lang-items { display: flex; flex-direction: column; gap: 5px; }
+.edu-lang-row { display: flex; justify-content: space-between; align-items: baseline; }
+.edu-lang-name { font-size: 12px; color: var(--ink); }
+.edu-lang-cert { font-family: var(--mono); font-size: 10px; color: var(--ink-dim); }
+
+/* ─── Education ─── */
+.edu-section-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+  color: var(--ink-dim); margin-bottom: 20px; display: block;
+}
+.edu-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+.edu-item {
+  padding: 28px 0;
+  border-right: 1px solid var(--rule);
+}
+.edu-item:nth-child(2) { padding: 28px 32px; }
+.edu-item:nth-child(3) { padding-left: 32px; border-right: none; }
+
+.edu-school { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.edu-degree { font-size: 12px; color: var(--ink-lt); margin-bottom: 2px; }
+.edu-yr {
+  font-family: var(--mono);
+  font-size: 10px; color: var(--ink-dim); letter-spacing: 0.04em; margin-bottom: 8px;
+}
+.edu-note { font-size: 12px; color: var(--ink-lt); line-height: 1.6; }
+
+/* ─── Footer ─── */
+footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--rule);
+  display: flex; justify-content: center; align-items: center;
+  background: var(--cream-d);
+  margin: 0 -40px;
+  padding-left: 40px; padding-right: 40px;
+}
+.footer-links { display: flex; gap: 28px; align-items: center; }
+.footer-links a {
+  font-family: var(--mono);
+  font-size: 12px; color: var(--ink-lt); text-decoration: none;
+  letter-spacing: 0.04em; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--ink); }
+
+/* ─── Page padding ─── */
+.page { padding: 0 40px; }
+nav, .hero, .stats, .now-strip, .section,
+.highlights, .lang-grid, .edu-grid {
+  /* full-bleed internal, padded by .page */
+}
+
+/* ─── Scroll reveal ─── */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── Responsive ─── */
+@media (max-width: 720px) {
+  .page { padding: 0 20px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { border-right: none; padding-right: 0; padding-bottom: 0; border-bottom: 1px solid var(--rule); }
+  .hero-right { padding-left: 0; padding-top: 28px; }
+  .hero-h1 { font-size: 36px; }
+  .stats { grid-template-columns: 1fr; }
+  .stat { border-right: none; border-bottom: 1px solid var(--rule); padding: 20px 0; }
+  .stat:nth-child(2) { padding: 20px 0; }
+  .stat:nth-child(3) { padding: 20px 0; }
+  .highlights { grid-template-columns: 1fr; }
+  .hl-item { border-right: none; border-bottom: 1px solid var(--cream-dd); padding: 20px 0; }
+  .hl-item:nth-child(even), .hl-item:nth-child(odd) { padding-left: 0; padding-right: 0; }
+  .lang-grid { display: none; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .edu-item { border-right: none; border-bottom: 1px solid var(--rule); }
+  .edu-item:nth-child(2), .edu-item:nth-child(3) { padding: 28px 0; }
+  .tl-row { grid-template-columns: 56px 1fr; }
+  .tl-loc { display: none; }
+  nav { flex-wrap: wrap; gap: 12px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; margin: 0; padding: 20px; }
+}
+
+/* ─── Print ─── */
+@media print {
+  .reveal { opacity: 1; transform: none; }
+  nav { position: static; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-left">
+      <span class="nav-name">孙宇晴 &nbsp;<span style="font-weight:400;color:var(--ink-dim);">·</span>&nbsp; Sun Yuqing</span>
+    </div>
+    <div class="nav-links">
+      <a href="#story">About</a>
+      <a href="#work">Experience</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero reveal" id="story">
+    <div class="hero-left">
+      <div class="hero-eyebrow">GROWTH · OPS · AI · GLOBAL</div>
+      <h1 class="hero-h1">
+        让产品在<br>
+        <em>陌生的土地</em>上，<br>
+        长出自己的根。
+      </h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-desc">
+        八年出海，三种语言，四个市场。<br><br>
+        所谓的全球化和出海，其实就是让一个产品在一个具体的地方被真实的人所需要。从华为的路演现场到字节的社区生态，从雅加达的二次元圈层到现在清华的课堂，每一站都是一次重新理解人与产品关系的机会。
+      </p>
+      <div class="hero-tags">
+        <span class="tag tag-hi">清华 MBA</span>
+        <span class="tag">印尼国家经理</span>
+        <span class="tag">AI 出海</span>
+        <span class="tag">海外增长</span>
+        <span class="tag">运营管理</span>
+        <span class="tag">字节跳动</span>
+        <span class="tag">哔哩哔哩</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats reveal">
+    <div class="stat">
+      <div class="stat-label">EXPERIENCE</div>
+      <div class="stat-num">8<sub>yr</sub></div>
+      <p class="stat-desc">华为 → 字节 → B站 → AI，每段都在陌生市场从零开始，管理经验 4 年</p>
+    </div>
+    <div class="stat">
+      <div class="stat-label">TEAM BUILT</div>
+      <div class="stat-num">40<sub>+</sub></div>
+      <p class="stat-desc">在雅加达从零搭建印尼运营团队，中方 10 人，local staff 30+，市场渗透率 60%+</p>
+    </div>
+    <div class="stat">
+      <div class="stat-label">LANGUAGES</div>
+      <div class="stat-num">3</div>
+      <p class="stat-desc">
+        中文 · 母语<br>
+        英语 · 专业八级，GMAT Focus 715<br>
+        法语 · 专业八级，DALF C2
+      </p>
+    </div>
+  </div>
+
+  <!-- Now strip removed; MBA is in timeline -->
+
+  <!-- Work + Education Timeline -->
+  <section class="section reveal" id="work">
+    <div class="section-header">
+      <span class="section-label">TIMELINE</span>
+      <span class="section-meta">2017 — present</span>
+    </div>
+    <div class="tl-items">
+
+      <!-- 宜创 6个月 -->
+      <div class="tl-row">
+        <span class="tl-yr">2025.11–<br>2026.4</span>
+        <div>
+          <div class="tl-co">宜创科技有限公司 · Lemon AI</div>
+          <div class="tl-role">运营增长负责人 — AI Agent 2C 产品出海</div>
+          <div class="tl-dur">
+            <div class="tl-dur-bar-wrap"><div class="tl-dur-bar" style="width:8%"></div></div>
+            <span class="tl-dur-label">6 个月</span>
+          </div>
+          <div class="tl-details"><div class="tl-details-inner"><ul>
+            <li>产品为通用办公 AI Agent，定位对标 Manus、Genspark 等同类产品</li>
+            <li>面向投资人及内部制定整体海外年度增长方案；独立完成用户转化漏斗测算</li>
+            <li>定义运营团队角色及分工、目标；负责整体产品运营，用户行为数据分析，产品定位调整</li>
+            <li>与研发协同进行前端优化；负责海外增长，日常社媒运营，Product Hunt 打榜，优质 use case 营销</li>
+          </ul></div></div>
+        </div>
+        <span class="tl-loc">北京</span>
+      </div>
+
+      <!-- 智谱 3个月 -->
+      <div class="tl-row">
+        <span class="tl-yr">2025.9–<br>2025.11</span>
+        <div>
+          <div class="tl-co">北京智谱华章科技（智谱 AI）</div>
+          <div class="tl-role">海外业务部产品 Intern</div>
+          <div class="tl-dur">
+            <div class="tl-dur-bar-wrap"><div class="tl-dur-bar" style="width:4%"></div></div>
+            <span class="tl-dur-label">3 个月</span>
+          </div>
+          <div class="tl-details"><div class="tl-details-inner"><ul>
+            <li>模型 GTM 运营：配合 GLM4.6 上线，同步更新 Chatbot / API 产品功能及 showcase demo</li>
+            <li>X 内容策划及发布、Discord / Reddit 社区互动引导、反馈收集</li>
+            <li>对接 HuggingFace / Coding Agent 等关键合作伙伴，推进模型接入及联合推广</li>
+            <li>Coding plan 定价、套餐类型和营销策略设计，深入海外开发者社区进行口碑营销</li>
+          </ul></div></div>
+        </div>
+        <span class="tl-loc">北京</span>
+      </div>
+
+      <!-- 清华 MBA -->
+      <div class="tl-row">
+        <span class="tl-yr">2025.8–<br>至今</span>
+        <div>
+          <div class="tl-edu-tag">EDUCATION</div>
+          <div class="tl-co">清华大学经济管理学院</div>
+          <div class="tl-role">工商管理硕士（全日制 MBA）</div>
+          <div class="tl-dur">
+            <span class="tl-dur-label">在读中</span>
+          </div>
+          <div class="tl-details"><div class="tl-details-inner"><ul>
+            <li>MBA 创业创新俱乐部核心运营成员</li>
+            <li>主修课程：管理经济学、公司金融、组织行为学、领导力、战略管理、商业模式创新</li>
+          </ul></div></div>
+        </div>
+        <span class="tl-loc">北京</span>
+      </div>
+
+      <!-- B站 3年5个月 -->
+      <div class="tl-row">
+        <span class="tl-yr">2021.11–<br>2025.4</span>
+        <div>
+          <div class="tl-co">上海哔哩哔哩科技</div>
+          <div class="tl-role">印尼国家经理</div>
+          <div class="tl-dur">
+            <div class="tl-dur-bar-wrap"><div class="tl-dur-bar" style="width:58%"></div></div>
+            <span class="tl-dur-label">3 年 5 个月</span>
+          </div>
+          <div class="tl-details"><div class="tl-details-inner"><ul>
+            <li>团队搭建：从零搭建印尼运营团队，峰值 40 人（中方 10 人，local 30+），负责招募、组织结构设计、本地 leader 培养</li>
+            <li>内容生态：在番剧二创、VTuber、泛日系文化、游戏等品类形成规模化供给与消费正循环；市场渗透率 60%+，优质作者次月留存 70%+</li>
+            <li>合作增长：建联接入 15+ 分销合作伙伴，涵盖头部电信运营商、电商平台、电子支付渠道</li>
+            <li>危机处置：处理 2022 年 3 月平台下架事件，制定危机响应流程，盘点封禁 / 舆情 / 法务等风险</li>
+          </ul></div></div>
+        </div>
+        <span class="tl-loc">上海 / 雅加达</span>
+      </div>
+
+      <!-- 字节 Helo 2年4个月 -->
+      <div class="tl-row">
+        <span class="tl-yr">2019.7–<br>2021.11</span>
+        <div>
+          <div class="tl-co">字节跳动 · Helo（印度 / 印尼 / 马来）</div>
+          <div class="tl-role">资深生态运营</div>
+          <div class="tl-dur">
+            <div class="tl-dur-bar-wrap"><div class="tl-dur-bar" style="width:39%"></div></div>
+            <span class="tl-dur-label">2 年 4 个月</span>
+          </div>
+          <div class="tl-details"><div class="tl-details-inner"><ul>
+            <li>参与东南亚新市场调研，判断机会点与风险点，确定产品优势内容品类；local 团队招募 8 人</li>
+            <li>建立内容分析方法论：爆款分析、供需拆解、市场及竞品调研，明确各垂类高消费 / 高互动内容特征</li>
+            <li>配合产研推动 NLP 分类模型迭代，提升内容识别准确性，优化优质内容推荐分发</li>
+            <li>建立创作者分时期 / 分层维护 SOP，提高维护效率，保证创作体验</li>
+          </ul></div></div>
+        </div>
+        <span class="tl-loc">北京</span>
+      </div>
+
+      <!-- 字节 NewsRepublic 8个月 -->
+      <div class="tl-row">
+        <span class="tl-yr">2018.11–<br>2019.7</span>
+        <div>
+          <div class="tl-co">字节跳动 · NewsRepublic（欧洲）</div>
+          <div class="tl-role">产品运营</div>
+          <div class="tl-dur">
+            <div class="tl-dur-bar-wrap"><div class="tl-dur-bar" style="width:13%"></div></div>
+            <span class="tl-dur-label">8 个月</span>
+          </div>
+          <div class="tl-details"><div class="tl-details-inner"><ul>
+            <li>应用商店策略优化（ASO）；线上拉新促活活动运营</li>
+            <li>Twitter / Facebook / Instagram 官号运营</li>
+            <li>法国用户调研：线上 survey、活跃用户 1v1 访谈、PGC 创作者访谈、新用户 focus group、街头访谈</li>
+            <li>通过要闻、人工推送、话题等运营手段提升日活、留存等核心数据</li>
+          </ul></div></div>
+        </div>
+        <span class="tl-loc">北京 / 巴黎</span>
+      </div>
+
+      <!-- 华为 1年5个月 -->
+      <div class="tl-row">
+        <span class="tl-yr">2017.6–<br>2018.11</span>
+        <div>
+          <div class="tl-co">华为技术有限公司</div>
+          <div class="tl-role">市场经理 · CGB 终端业务部</div>
+          <div class="tl-dur">
+            <div class="tl-dur-bar-wrap"><div class="tl-dur-bar" style="width:23%"></div></div>
+            <span class="tl-dur-label">1 年 5 个月</span>
+          </div>
+          <div class="tl-details"><div class="tl-details-inner"><ul>
+            <li>整合营销：线上内容运营、社群营销、热点借势；线下组织 6 场 S 级路演、4 款新品发布会</li>
+            <li>Branding：与保时捷、腾讯、滴滴、可口可乐等品牌异业合作；品牌进校园覆盖全省 20 所高校</li>
+            <li>全年管理 1000 万+ 营销费用；品牌第一提及率绝对值增长 5%；省内品牌价值评估全国排名上升 4 名</li>
+          </ul></div></div>
+        </div>
+        <span class="tl-loc">南京 / 南宁</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="highlights reveal" id="highlights">
+    <div class="hl-item">
+      <div class="hl-num">01 · 团队</div>
+      <div class="hl-title">从零搭建印尼 40 人本地运营团队</div>
+      <div class="hl-body">负责人员招募、组织结构设计、本地 leader 培养，重点突破互联网内容出海人才圈与本地二次元圈层，高效支持业务发展。优质作者次月投稿留存率 70%+。</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-num">02 · 增长</div>
+      <div class="hl-title">会员分销渠道拓展：15+ 合作伙伴</div>
+      <div class="hl-body">建联接入 15+ 分销合作伙伴，涵盖头部电信运营商、电商平台、电子支付渠道。建设权益合作渠道，解决平台会员权益价值感低的痛点。</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-num">03 · 危机</div>
+      <div class="hl-title">2022 年平台下架事件危机响应</div>
+      <div class="hl-body">处理 B 站印尼 2022 年 3 月平台下架事件，制定危机响应流程，盘点本地经营各类风险（封禁、舆情、法务），积累 GR / PR 资源进行预案，协同申请经营主体确保合规。</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-num">04 · 内容</div>
+      <div class="hl-title">二次元内容生态冷启动与规模化</div>
+      <div class="hl-body">在番剧二创、VTuber、泛日系文化、游戏等品类形成规模化供给和消费正循环。通过社区合作、大使拉新、定向触达，平台二次元市场渗透率 60%+。</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-num">05 · AI</div>
+      <div class="hl-title">AI Agent 产品出海增长体系搭建</div>
+      <div class="hl-body">面向投资人及内部制定整体海外年度增长方案及漏斗测算，定义运营团队角色及分工目标，负责用户行为数据分析、产品定位调整，与研发协同进行前端优化。</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-num">06 · 市场</div>
+      <div class="hl-title">三大区域市场的一线实战经验</div>
+      <div class="hl-body">欧洲（法国为主，NewsRepublic 新闻产品增长运营）、印度（字节 Helo 生态孵化）、东南亚（印尼 B 站国家经理、马来西亚市场拓展）。每个市场都有从零冷启动、到本地化落地的完整经历。</div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <div class="section reveal" id="edu">
+    <div class="section-header">
+      <span class="section-label">教育背景</span>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-item">
+        <div class="edu-school">清华大学</div>
+        <div class="edu-degree">经济管理学院 · 工商管理硕士 MBA</div>
+        <div class="edu-yr">2025.8 — 至今 · 北京</div>
+        <div class="edu-note">全日制全球 MBA · MBA 创业创新俱乐部核心运营成员</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-school">北京外国语大学</div>
+        <div class="edu-degree">法语系 · 法语专业</div>
+        <div class="edu-yr">2013 — 2017 · 北京</div>
+        <div class="edu-note">主修英法汉笔译口译、法国国情研究、商务法语。毕业论文：《法国传统纸媒在互联网时代的困境与突围》</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-school">法国拉罗谢尔大学</div>
+        <div class="edu-degree">应用语言学院 · 交换生</div>
+        <div class="edu-yr">2015 — 2016 · 拉罗谢尔</div>
+        <div class="edu-note">应用法语、法国艺术史、市场营销、法国媒体史</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.page -->
+
+<!-- Footer -->
+<footer id="contact">
+  <div class="footer-links">
+    <a href="mailto:syq25@mails.tsinghua.edu.cn">syq25@mails.tsinghua.edu.cn</a>
+    <a href="tel:+8615910553291">+86 159 1055 3291</a>
+  </div>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+els.forEach(el => io.observe(el));
+
+// Stagger children inside stats and tl-items on reveal
+document.querySelectorAll('.stats, .tl-items, .highlights, .edu-grid').forEach(parent => {
+  Array.from(parent.children).forEach((child, i) => {
+    child.style.transitionDelay = (i * 0.07) + 's';
+    child.classList.add('reveal');
+    io.observe(child);
+  });
+});
+</script>
+</body>
+</html>
